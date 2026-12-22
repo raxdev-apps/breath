@@ -12,7 +12,9 @@
 <meta property="og:image" content="https://raxdev-apps.github.io/breath/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b2438">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Manrope:wght@700;800&family=Nunito:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap">
 <style>
@@ -571,7 +573,7 @@ Object.keys(X7).forEach(function(l){if(X7[l].length!==K7.length)console.error('i
   function almGreet(){var b=real||st,m='';if(b){var ms=Math.max(0,Date.now()-new Date(b.date).getTime()),c=Math.floor(ms/864e5*b.per);m=tr('almd').replace('{t}',fmt(ms/6e4)).replace('{m}',eur(c*b.price/20))}$('alm-s').textContent=m}
   function almRing(){var n=0,NT=[523.25,587.33,659.25,783.99,880,1046.5];clearInterval(almTimer);function pl(){var v=Math.min(.2,.03+n*.011);for(var k=0;k<4;k++)tone(NT[(k+n)%6],k*.35,1.6,v);try{navigator.vibrate&&navigator.vibrate(n%2?0:[200,100,200])}catch(e){}n++;if(n>60)almStop()}pl();almTimer=setInterval(pl,3200)}
   function almStop(){clearInterval(almTimer);almTimer=0;almOn=false;$('alm').classList.remove('on');back();try{navigator.vibrate&&navigator.vibrate(0)}catch(e){}}
-  function almFire(test){if(almOn)return;almOn=true;if(!test){ALM.fired=realDay();ALM.sn=0;almSave()}almGreet();$('alm').classList.add('on');music('');almRing();try{if(window.Notification&&Notification.permission==='granted')new Notification('Breath',{body:tr('gmo')})}catch(e){}}
+  function almFire(test){if(almOn)return;almOn=true;if(!test){ALM.fired=realDay();ALM.sn=0;almSave()}almGreet();$('alm').classList.add('on');music('');almRing();notify(tr('gmo'),'alarm')}
   function almCheck(){if(!ALM.on||almOn)return;var n=new Date();if(ALM.sn&&Date.now()>=ALM.sn){ALM.sn=0;almSave();almFire();return}var p=ALM.t.split(':'),df=n.getHours()*60+n.getMinutes()-(+p[0]*60+ +p[1]);if(df>=0&&df<10&&ALM.fired!==realDay())almFire()}
   function ritOpen(k){if(!st)return;RIT.steps=RS[k];RIT.i=0;RIT.on=true;$('rit').classList.add('on');music('fly');ritStep();clearInterval(RIT.iv);RIT.iv=setInterval(ritTick,250)}
   function ritClose(){RIT.on=false;clearInterval(RIT.iv);$('rit').classList.remove('on')}
@@ -984,13 +986,16 @@ window.addEventListener('resize',function(){if(mode)size()});
     if(l.length<3){$('inst').textContent=tr('ins0');return}var tc={},r=l.filter(function(x){return x.before});l.forEach(function(x){tc[x.trigger]=(tc[x.trigger]||0)+1});var k=Object.keys(tc).sort(function(a,b){return tc[b]-tc[a]})[0],av=function(f){return r.length?(r.reduce(function(a,x){return a+x[f]},0)/r.length).toLocaleString(LC[lang],{maximumFractionDigits:1}):'–'};
     var s=tr('insT').replace('{h}',hrs(top)).replace('{t}',lab(k)).replace('{a}',av('before')).replace('{b}',av('after'));$('inst').textContent=s}
   function goal(){var a=+st.gola||0,m=stats().money;$('goal').classList.toggle('hide',!a);if(!a)return;$('gln').textContent='🎯 '+(st.gol||tr('gol'));$('glb').style.width=Math.min(100,m/a*100)+'%';$('glt').textContent=eur(m)+' / '+eur(a)}
+  // obvestilo z ikono Breath; Android zahteva prikaz prek service workerja
+  function notify(b,tag){try{if(!window.Notification||Notification.permission!=='granted')return;var o={body:b,icon:'icons/icon-192.png',badge:'icons/badge-96.png',tag:'breath-'+tag,lang:lang},old=function(){try{new Notification('Breath',o)}catch(e){}};
+    if('serviceWorker'in navigator)navigator.serviceWorker.getRegistration().then(function(r){if(r&&r.showNotification)return r.showNotification('Breath',o);old()}).catch(old);else old()}catch(e){}}
   function streak(){return Math.max(0,NOW()-new Date(st.date).getTime())}
   function stats(){var ms=streak()+(st.bank||0),cigs=Math.max(0,Math.floor(ms/864e5*st.per)-(st.smoked||0));return{ms:ms,cigs:cigs,money:cigs*st.price/20}}
   function tick(){almCheck();if(!st)return;var s=stats(),wait=new Date(st.date).getTime()-NOW(),ms=wait>0?wait:streak(),life=s.cigs*20,mins=wait>0?0:ms/6e4;
     $('hlab').textContent=tr(wait>0?'pre':st.bank?'str':'free');$('clock').innerHTML=Math.floor(ms/864e5)+'<span>'+tr('ud')+'</span>'+pad(Math.floor(ms/36e5)%24)+'<span>'+tr('uh')+'</span>'+pad(Math.floor(ms/6e4)%60)+'<span>'+tr('um')+'</span>'+pad(Math.floor(ms/1000)%60)+'<span>'+tr('us')+'</span>';
     $('htot').textContent=st.bank?tr('tot').replace('{n}',Math.floor(s.ms/864e5)):'';$('s-cig').textContent=s.cigs;$('s-money').textContent=eur(s.money);$('s-life').textContent=life>=1440?(life/1440).toLocaleString(LC[lang],{maximumFractionDigits:1})+' '+tr('ud'):life>=60?Math.floor(life/60)+' '+tr('uh'):life+' min';
     lvTick(s.ms);var els=document.querySelectorAll('.ms'),first=!st.seen;if(first)st.seen=[];M.forEach(function(x,i){var p=Math.min(100,mins/x[0]*100);if(p>=100&&st.seen.indexOf(i)<0){st.seen.push(i);save();if(!first&&!document.querySelector('.ov.on'))celebrate(i)}els[i].querySelector('u').style.width=p+'%';els[i].querySelector('span').textContent=p>=100?tr('done'):fmt(Math.max(0,x[0]-mins))+' '+tr('togo')});
-    if(st.remind){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes());if(hm===st.remind&&st.fired!==today()){st.fired=today();save();toastMsg(tr('nbody'));try{if(window.Notification&&Notification.permission==='granted')new Notification('Breath',{body:tr('nbody')})}catch(e){}}}}
+    if(st.remind){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes());if(hm===st.remind&&st.fired!==today()){st.fired=today();save();toastMsg(tr('nbody'));notify(tr('nbody'),'reminder')}}}
   function show(){skinUI();segRender();$('setup').classList.toggle('hide',!!st);$('dash').classList.toggle('hide',!st);$('nav').classList.toggle('hide',!st);sndUI();$('reset').textContent=tr('reset');
     if(!st){var n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());$('f-date').value=n.toISOString().slice(0,16);$('lang0').innerHTML=$('lang').innerHTML;$('lang0').value=lang;intro();return}
     renderPat();$('list').innerHTML=M.map(function(x){return'<div class="ms"><div>'+x[1]+'<span></span></div><p>'+x[2]+'</p><div class="bar"><u></u></div></div>'}).join('');$('quote').textContent=tr('qo')[0]+Q[new Date().getDate()%Q.length]+tr('qo')[1];
