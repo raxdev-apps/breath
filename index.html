@@ -5,12 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Breath</title>
 <meta name="claude:search" content="Breath is a quit-smoking game in six languages. When a craving hits, the player rates it, fights a monster in a match-3 puzzle powered by real breathing, or flies a seagull by breathing in and out. Coins rebuild an illustrated island as smoke clears. Also has a smoke-free timer, savings, craving patterns, garden, rituals and sound.">
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Breath by RAXDEV: a playful quit-smoking game. Beat cravings with breathing battles, fly with a gull and rebuild your island. Free, 6 languages, works offline.">
+<link rel="canonical" href="https://raxdev-apps.github.io/breath/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://raxdev-apps.github.io/breath/">
+<meta property="og:title" content="Breath by RAXDEV"><meta property="og:description" content="Beat cravings with breathing battles, fly with a gull and rebuild your island.">
+<meta property="og:image" content="https://raxdev-apps.github.io/breath/icons/icon-512.png">
 <meta name="theme-color" content="#0b2438">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=Manrope:wght@700;800&family=Nunito:wght@400;600;800&family=Space+Grotesk:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#eef5f3;--card:#fff;--ink:#10263a;--mute:#5b7283;--teal:#1aa39a;--soft:#cfe6e1;--ember:#f26b3a;--line:#d5e5e1;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1b27;--card:#132a3a;--ink:#e8f3f1;--mute:#93aab8;--teal:#3fd1c6;--soft:#1d4048;--line:#21404f}}
@@ -190,7 +194,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;heigh
 .cue{position:absolute;left:0;right:0;top:calc(92px + env(safe-area-inset-top,0px));text-align:center;font-size:29px;font-weight:800;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .gend .big{min-width:240px}.gend .st{font-size:46px;letter-spacing:6px}.gend canvas{position:static;width:170px;height:170px}
 @media (prefers-reduced-motion:reduce){#btb.rdy{animation:none}}
-.hud .brand{line-height:1}.hud .brand small{display:block;font-size:13px;font-weight:600;margin-top:3px;opacity:.9}
+.hud .brand{line-height:1}.lgo{display:flex;align-items:center;gap:10px;text-align:left}.lgi{width:46px;height:46px;flex:none;border-radius:11px;box-shadow:0 3px 10px rgba(4,30,45,.28)}.lgt{font-family:Manrope,'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;font-size:24px;line-height:1;letter-spacing:-.03em}.lgt small{display:block;font-size:11px;font-weight:800;letter-spacing:.22em;margin:5px 0 0 1px;white-space:nowrap}/* barve napisa so del logotipa A in se z videzom ne menjajo */
+.lgt{color:#fff}.lgt small{color:#b9f06a}.hud .lgt{text-shadow:0 1px 6px rgba(3,30,45,.55)}#setup .lgt{color:#0d2226}#setup .lgt small{color:#0a6b73}[data-skin=noc] #setup .lgt{color:#fff}[data-skin=noc] #setup .lgt small{color:#b9f06a}@media (prefers-color-scheme:dark){[data-skin=laguna] #setup .lgt{color:#fff}[data-skin=laguna] #setup .lgt small{color:#b9f06a}}
 .wal{position:absolute;z-index:3;top:70px;left:0;right:0;display:flex;justify-content:center;gap:6px}.wal button:first-child{background:rgba(6,30,48,.55);color:#fff;border-radius:22px;padding:0 16px;min-height:44px;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.wal i{font-style:normal;opacity:.6;margin:0 7px}
 .rq{width:44px;height:44px;border-radius:50%;background:#4ade80;color:#06210f;font-weight:800;font-size:18px;flex:none}.hclk{top:122px}.scene{height:clamp(430px,62vh,580px)}
 .ehint{display:grid;gap:10px;font-weight:600}.ehint div{display:flex;gap:10px}.ehint #ehk{flex:1;border-radius:14px;background:var(--soft);color:var(--ink);font-weight:600}
@@ -203,18 +208,44 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;heigh
 body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loader{display:none!important}
 .big.sun{animation:none}
 .fst{display:flex;gap:6px;margin:8px 0}.fst button{flex:1;min-height:48px;font-size:28px;background:none;color:var(--line)}.fst button.on{color:#e09a00}.tbox .row button{min-width:90px;flex:1 1 40%}
+
+/* ===== Izbira videza ===== */
+:root{--lg:#0B8A93}
+.skins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.skins button{padding:0;overflow:hidden;background:var(--card);color:var(--ink);border:3px solid var(--line);border-radius:18px;font-weight:600;font-size:14px}.skins button.on{border-color:var(--teal)}.skins svg{display:block;width:100%;height:78px}.skins b{display:block;padding:9px 2px 10px;font-weight:600;overflow-wrap:anywhere}.skl{display:block;font-weight:600;font-size:15px;margin-bottom:8px}#t-me>.skins{margin-bottom:22px}
+/* --- ZAHOD: topel, mehak, okrogel, brez robov; plavajoč meni --- */
+:root[data-skin=zahod][data-skin]{--bg:#fff0e4;--card:#fffaf6;--ink:#3b1530;--mute:#7a4c62;--teal:#b02a5b;--soft:#ffd9c9;--line:#f6d5c6;--lg:#8A2452}
+[data-skin=zahod] body,[data-skin=zahod] button,[data-skin=zahod] input,[data-skin=zahod] textarea,[data-skin=zahod] select{font-family:Nunito,system-ui,sans-serif}
+[data-skin=zahod] .scene{border-radius:0 0 50% 50%/0 0 54px 54px}
+[data-skin=zahod] :is(.box,.stat,.ms,.ge0,.beasts button,.trig button,.pat button,.quote){border:0;border-radius:28px;box-shadow:0 8px 26px rgba(138,36,82,.10)}
+[data-skin=zahod] .big{border-radius:999px;box-shadow:0 10px 24px rgba(138,36,82,.24)}[data-skin=zahod] .big:active{transform:scale(.97)}
+[data-skin=zahod] .big.teal,[data-skin=zahod] .ge0>button:not(.ow),[data-skin=zahod] .alb.on{background:#a8285a!important}[data-skin=zahod] .big.ember{background:#c2361c}[data-skin=zahod] .big.ghost{box-shadow:none;border:2px solid var(--line)}
+[data-skin=zahod] nav{left:16px;right:16px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:7px;border:0;border-radius:999px;box-shadow:0 12px 34px rgba(90,20,55,.28);max-width:460px;margin:0 auto}[data-skin=zahod] nav button{border-radius:999px}[data-skin=zahod] nav button.on{background:#a8285a;color:#fff}[data-skin=zahod] main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
+[data-skin=zahod] .g-b{background:linear-gradient(140deg,#6b1f4e,#c2475f)}[data-skin=zahod] .gc{border-radius:36px}[data-skin=zahod] .ov.flow{background:linear-gradient(#5b2059,#b5475f)}[data-skin=zahod] .qs button{border-radius:22px}
+/* --- NOČ: temen, oster, obrisi in sij --- */
+:root[data-skin=noc][data-skin]{color-scheme:dark;--bg:#0a0d1f;--card:#12172f;--ink:#eef1ff;--mute:#a9b1d6;--teal:#63f0cf;--soft:#222b55;--line:#35407a;--lg:#2B3192}
+[data-skin=noc] body,[data-skin=noc] button,[data-skin=noc] input,[data-skin=noc] textarea,[data-skin=noc] select{font-family:'Space Grotesk',system-ui,sans-serif}
+[data-skin=noc] .scene{border-radius:0;border-bottom:2px solid #63f0cf}[data-skin=noc] .pg.over{margin-top:16px}
+[data-skin=noc] :is(.box,.stat,.ms,.ge0,.beasts button,.trig button,.pat button,.quote,.qs button,.skins button,input,textarea,select,.row button,.moods button,.seg,.hb,.bar,.bar u){border-radius:6px}
+[data-skin=noc] .big{border-radius:8px;box-shadow:none;font-weight:700}[data-skin=noc] .big:active{transform:scale(.98)}
+[data-skin=noc] .big.teal,[data-skin=noc] .ge0>button:not(.ow),[data-skin=noc] .alb.on,[data-skin=noc] .go{background:#63f0cf!important;color:#04241d!important}[data-skin=noc] .big.ember{background:#1d0a1e;color:#ff9db0;border:2px solid #ff5d7e;box-shadow:0 0 26px rgba(255,93,126,.42)}[data-skin=noc] .sos::after{animation:none}[data-skin=noc] .big.sun{background:none;color:#ffd977;border:2px solid #ffd977}[data-skin=noc] .big.ghost{border:2px solid var(--line)}
+[data-skin=noc] nav{background:#0a0d1f;border-top:2px solid var(--line)}[data-skin=noc] nav button{border-radius:0}[data-skin=noc] nav button.on{background:none;color:#63f0cf;box-shadow:0 -10px 0 -8px #63f0cf}
+[data-skin=noc] .gc{border-radius:8px;border:2px solid #35407a}[data-skin=noc] .g-b{background:linear-gradient(140deg,#120f38,#3a1c6b)}[data-skin=noc] .g-f{background:linear-gradient(#0b1030,#24407f 60%,#2f8f94)}[data-skin=noc] .ov.flow{background:linear-gradient(#060818,#1a2060)}[data-skin=noc] .tools button{border-radius:8px}[data-skin=noc] #intro{border-radius:8px}
+[data-skin=zahod] .bar u{background:linear-gradient(90deg,#b02a5b,#ff9a6b,#b02a5b)!important;background-size:200% 100%!important}[data-skin=zahod] body::before{background:radial-gradient(circle,rgba(255,140,120,.28),transparent 65%)}
+.t0r{display:flex;align-items:center;gap:8px;min-width:0}.lg{max-width:124px;min-width:0}
+body:has(#setup:not(.hide)) #raxdev-pocket-os-host,body:has(#setup:not(.hide)) #raxdev-pocket-os-loader{display:none!important}
 </style>
 </head>
 <body>
 <main>
   <section id="setup" class="hide pg">
-    <div class="top"><div class="brand">Breath</div><select id="lang0" class="lg" aria-label="Language"></select></div><canvas id="intro" aria-hidden="true"></canvas>
+    <div class="top"><div class="brand lgo"><svg viewBox="0 0 512 512" class="lgi" aria-hidden="true"><rect width="512" height="512" rx="116" fill="var(--lg)"/><path d="M256 92V206M256 206C256 232 240 246 220 256M256 206C256 232 272 246 292 256" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 150C132 172 84 262 84 352C84 410 120 430 164 414C212 397 232 364 232 312V166C232 154 226 147 214 150Z" fill="#fff"/><path d="M298 150C380 172 428 262 428 352C428 410 392 430 348 414C300 397 280 364 280 312V166C280 154 286 147 298 150Z" fill="#B9F06A"/><path d="M128 372C146 318 176 274 232 238M156 314L148 268M190 270L188 222" fill="none" stroke="var(--lg)" stroke-width="15" stroke-linecap="round"/><path d="M384 372C366 318 336 274 280 238M356 314L364 268M322 270L324 222" fill="none" stroke="var(--lg)" stroke-width="15" stroke-linecap="round"/></svg><span class="lgt">Breath<small>BY RAXDEV</small></span></div><span class="t0r"><span id="rx-login0"></span><select id="lang0" class="lg" aria-label="Language"></select></span></div><canvas id="intro" aria-hidden="true"></canvas>
     <div class="hero"><h1 data-i="h1"></h1><small data-i="h1s"></small></div>
     <form id="form">
       <label><span data-i="l1"></span><input type="datetime-local" id="f-date" required></label>
       <div class="two"><label><span data-i="l2"></span><input type="number" id="f-per" min="1" max="100" value="15" required></label>
       <label><span data-i="l3"></span><input type="number" id="f-price" min="0" step="0.1" value="5.5" required></label></div>
       <label><span data-i="why"></span><input type="text" id="f-why" maxlength="120"></label>
+      <div><span class="skl" data-i="skn"></span><div class="skins" id="skins0"></div></div>
       <button class="big teal" type="submit" data-i="go"></button>
     </form>
   </section>
@@ -222,7 +253,7 @@ body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loade
   <section id="dash" class="hide">
     <div class="tab" id="t-isle">
       <div class="scene"><canvas id="isl" aria-hidden="true"></canvas>
-        <div class="hud"><button class="brand" id="logo">Breath<small>by RAXDEV</small></button><span id="rx-login"></span><button id="snd" class="sndb" aria-label="Sound">🔊</button></div>
+        <div class="hud"><button class="brand lgo" id="logo" aria-label="Breath by RAXDEV"><svg viewBox="0 0 512 512" class="lgi" aria-hidden="true"><rect width="512" height="512" rx="116" fill="var(--lg)"/><path d="M256 92V206M256 206C256 232 240 246 220 256M256 206C256 232 272 246 292 256" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><path d="M214 150C132 172 84 262 84 352C84 410 120 430 164 414C212 397 232 364 232 312V166C232 154 226 147 214 150Z" fill="#fff"/><path d="M298 150C380 172 428 262 428 352C428 410 392 430 348 414C300 397 280 364 280 312V166C280 154 286 147 298 150Z" fill="#B9F06A"/><path d="M128 372C146 318 176 274 232 238M156 314L148 268M190 270L188 222" fill="none" stroke="var(--lg)" stroke-width="15" stroke-linecap="round"/><path d="M384 372C366 318 336 274 280 238M356 314L364 268M322 270L324 222" fill="none" stroke="var(--lg)" stroke-width="15" stroke-linecap="round"/></svg><span class="lgt">Breath<small>BY RAXDEV</small></span></button><span id="rx-login"></span><button id="snd" class="sndb" aria-label="Sound">🔊</button></div>
         <div class="wal" id="wal"><button type="button"><b id="w-m">0</b> mRX<i>·</i><b id="w-r">–</b> RX<i>·</i><b id="w-g">–</b> 💎</button><button type="button" class="rq" data-rx-economy aria-label="Kako deluje ekonomija">?</button></div>
         <div class="hclk"><small id="hlab"></small><div class="clock" id="clock"></div><small id="htot"></small></div></div>
       <div class="pg over">
@@ -247,7 +278,6 @@ body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loade
       <h2 data-i="mons"></h2><p class="sub" data-i="monsd"></p>
       <div class="beasts" id="beasts"></div>
       <div id="gear"></div>
-      <div class="box tbox" id="tbox"><b id="twt"></b><p class="sub" id="twd" style="margin:4px 0 0"></p><div class="row"><button data-tw="g">+10 💎</button><button data-tw="r">+45 RX</button><button data-tw="m">+5.000 mRX</button><button data-tw="z" id="twz"></button></div></div>
       <h2 data-i="w3"></h2><div class="pat" id="pat"></div><button class="big teal wide" id="c-r" data-i="w3d" style="margin-top:10px"></button>
       <h2 data-i="cls"></h2>
       <div class="trig"><button id="a1"></button><button id="a2"></button><button id="a3" style="grid-column:1/-1"></button></div>
@@ -255,6 +285,7 @@ body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loade
     </div>
 
     <div class="tab pg hide" id="t-me">
+      <h2 class="in" data-i="skn"></h2><div class="skins" id="skins"></div>
       <div class="box lv"><svg id="lung" class="lungs" viewBox="0 0 200 180" aria-hidden="true">
       <g class="sm"><path class="wisp" d="M54 40q-9-9 0-18t0-18"/><path class="wisp b" d="M146 40q9-9 0-18t0-18"/></g>
       <g class="lg"><path class="lf" d="M92 44C68 44 38 74 32 120c-4 32 10 50 34 48 18-2 26-16 26-38z"/><path class="lf" d="M108 44c24 0 54 30 60 76 4 32-10 50-34 48-18-2-26-16-26-38z"/><rect class="lf" x="95" y="12" width="10" height="42" rx="5"/>
@@ -277,7 +308,6 @@ body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loade
       <div class="row" style="margin-top:0"><input type="time" id="rt" value="09:00" aria-label="Reminder"><button id="rb" class="go" data-i="rb"></button></div>
       <div class="row"><button id="ics" data-i="ics"></button></div><p class="sub" id="rs" style="margin-top:8px"></p>
       <h2 data-i="h2s"></h2><div class="row" style="margin-top:0"><button id="share" class="go" data-i="share"></button></div><p class="sub" id="shs" style="margin-top:8px"></p>
-      <div class="box tbox" id="fbox"><b id="fbt"></b><div class="fst" id="fst"></div><textarea id="fbx" rows="3" maxlength="600"></textarea><button class="big teal wide sm" id="fbc" style="margin-top:10px"></button><p class="sub" id="fbd" style="margin:12px 0 0"></p></div>
       <h2 data-i="set"></h2>
       <div class="box setb">
         <select id="lang" aria-label="Language"><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="sl">Slovenščina</option><option value="hr">Hrvatski</option></select>
@@ -325,126 +355,9 @@ body:has(.ov.on) #raxdev-pocket-os-host,body:has(.ov.on) #raxdev-pocket-os-loade
 <div class="ov" id="gm" role="dialog" aria-modal="true" style="z-index:25"><div class="gh"><b id="gt"></b><span id="gs"></span><button class="stop" id="gx"></button></div><canvas id="gc"></canvas><div class="memg hide" id="mem"></div><div class="gend hide" id="ge"><div id="gr"></div><button id="ga"></button></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true"><canvas id="cv"></canvas><div class="ovt"><div id="tt"></div><div><h2 id="ph"></h2><div id="tm"></div></div><div style="display:flex;gap:10px"><button class="stop" id="mu"></button><button class="stop" id="stop"></button></div></div></div>
 
-<script>
-/* STIKALO: true = ločen preizkus (testna denarnica, svoji podatki, brez prijave, oblaka in robotka).
-   false = prava izdaja, povezana z RAXDEV. Pred tem odstrani tudi <meta name="robots">. */
-var TEST=true;
-if(!TEST)document.write('<script src="https://raxdev-apps.github.io/assets/rx-cloud/rx-cloud.js"><\/script><script src="https://raxdev-apps.github.io/rxdev-pocket-os.js" defer><\/script>');
-</script>
-<script>
-// dosedanji napredek enkrat prekopiramo v ločene testne ključe; izvirnika ne spreminjamo
-if(TEST)try{if(!localStorage.getItem('dihtest-v2'))['v2','lang','pat','alarm','mus','sfx'].forEach(function(k){var v=localStorage.getItem('dih'+'-'+k);if(v!==null)localStorage.setItem('dihtest-'+k,v)})}catch(e){}
-</script>
-<script>
-if(TEST){
-/*!
- * RAXDEV · rx-economy.js — ENA razlaga ekonomije (mRX · RX · 💎) za vse igre in aplikacije.
- * Tečaje, meje in besedila popravljaj SAMO tukaj.
- *
- * Odpiranje:  RXEconomy.open()  ali kateri koli gumb z atributom data-rx-economy (posreduje rx-cloud.js).
- * Vrstice za posamezno aplikacijo (neobvezno):
- *   window.RX_ECONOMY_APP = { sl: ['mRX zaslužiš s ...', '...'], en: ['...'] };
- */
-(function () {
-  'use strict';
-  if (window.RXEconomy) return;
-  var ORDER_URL = 'https://raxdev-apps.github.io/#kontakt';
-  var T = {
-    sl: {
-      title: 'Kako deluje RAXDEV ekonomija', intro: 'Tri valute, ena denarnica za vse RAXDEV igre in aplikacije.', close: 'Zapri',
-      cur: [
-        ['mRX', 'Delovna valuta', 'Zaslužiš jo z igranjem in uporabo. Velja samo v tej aplikaciji, zanjo kupuješ vsakdanje nadgradnje.'],
-        ['RX', 'Redek kovanec', '1.000 mRX = 1 RX. Velja v vseh RAXDEV aplikacijah. Zaslužiš lahko največ 15 RX na dan.'],
-        ['💎', 'Diamant', 'Najredkejša valuta, velja povsod. Z njim preskočiš čakanje ali odkleneš posebne stvari. Zaslužiš lahko največ 2 na dan in 7 na teden.']
-      ],
-      app: 'V tej aplikaciji',
-      howT: 'Kako do diamantov?',
-      how: ['Z igranjem: za redke, velike dosežke.', 'V menjalnici iz RX. Menjava nazaj ni mogoča.', 'Z naročilom prek naročilnice RAXDEV.'],
-      buyT: 'Moram kupovati?', buy: 'Ne. Osnovna uporaba je brezplačna. Diamanti prihranijo čas ali dodajo nekaj posebnega.',
-      saveT: 'Ali se stanje shrani?', save: 'Prijavi se z Google računom in RX ter 💎 te spremljajo na vseh napravah. Brez prijave ostanejo samo na tej napravi.',
-      order: 'Kupi diamante', orderS: 'Nakup po naročilu, odgovorimo v 24 urah.'
-    },
-    en: {
-      title: 'How the RAXDEV economy works', intro: 'Three currencies, one wallet for every RAXDEV game and app.', close: 'Close',
-      cur: [
-        ['mRX', 'Working currency', 'You earn it by playing and using the app. It works only in this app and pays for everyday upgrades.'],
-        ['RX', 'Rare coin', '1,000 mRX = 1 RX. It works in every RAXDEV app. You can earn up to 15 RX a day.'],
-        ['💎', 'Diamond', 'The rarest currency, valid everywhere. Use it to skip waiting or unlock special things. You can earn up to 2 a day and 7 a week.']
-      ],
-      app: 'In this app',
-      howT: 'How do I get diamonds?',
-      how: ['By playing: for rare, big achievements.', 'In the exchange, from RX. You can’t exchange back.', 'By order, through the RAXDEV order form.'],
-      buyT: 'Do I have to buy anything?', buy: 'No. The basics are free. Diamonds save time or add something special.',
-      saveT: 'Is my balance saved?', save: 'Sign in with Google and your RX and 💎 follow you across devices. Without signing in, they stay on this device only.',
-      order: 'Buy diamonds', orderS: 'Purchase by order, we reply within 24 hours.'
-    }
-  };
-  var RATES = [[10, 1], [45, 5], [85, 10]];
-  var CSS = ':host{all:initial}*{box-sizing:border-box}' +
-    'dialog{width:min(440px,calc(100vw - 24px));max-height:min(660px,calc(100dvh - 32px));margin:auto;padding:0;border:1px solid rgba(74,222,128,.32);border-radius:20px;background:#0e1310;color:#f3f1ea;font:400 14px/1.5 Inter,"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 28px 70px rgba(0,0,0,.65);overflow:hidden}' +
-    'dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(0,0,0,.62)}' +
-    'header{display:flex;align-items:flex-start;gap:12px;padding:16px 12px 12px 18px;border-bottom:1px solid rgba(255,255,255,.09)}' +
-    'h2{flex:1;margin:0;font-size:17px;line-height:1.3;font-weight:700}h2 small{display:block;margin-top:3px;font-size:13px;font-weight:400;color:#b4bbb5}' +
-    '.x{flex:none;width:44px;height:44px;margin:-6px 0 0;border:0;border-radius:12px;background:transparent;color:#d7dcd8;font-size:24px;line-height:1;cursor:pointer}.x:hover{background:rgba(255,255,255,.09)}' +
-    'main{padding:14px 18px 18px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}' +
-    '.c{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;padding:11px 12px;margin-bottom:8px;border:1px solid rgba(255,255,255,.09);border-radius:14px;background:rgba(255,255,255,.035)}' +
-    '.c b{display:grid;place-items:center;height:40px;border-radius:11px;font-size:14px;background:rgba(74,222,128,.15);color:#6ee79a}.c:nth-of-type(2) b{background:rgba(245,185,81,.16);color:#f7c566}.c:nth-of-type(3) b{background:rgba(125,200,255,.15);font-size:19px}' +
-    '.c strong{display:block;font-size:14px}.c p,main>p{margin:1px 0 0;color:#c9cfca}' +
-    'h3{margin:16px 0 4px;font-size:14px;font-weight:700}ol,ul{margin:4px 0 0;padding-left:20px;color:#c9cfca}li{margin:2px 0}' +
-    '.r{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}.r span{padding:8px 4px;border-radius:11px;text-align:center;background:rgba(255,255,255,.05);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}' +
-    '.app{padding:2px 14px 12px;border:1px solid rgba(74,222,128,.28);border-radius:14px;background:rgba(74,222,128,.06)}.app h3{margin-top:10px}' +
-    'a{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:18px;border-radius:12px;background:#4ade80;color:#06210f;font-weight:700;text-decoration:none}a:hover{background:#6ee79a}.n{text-align:center;font-size:12.5px}' +
-    'button:focus-visible,a:focus-visible{outline:2px solid #4ade80;outline-offset:2px}';
-  var host = null;
-
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  function lang(l) {
-    if (l === 'sl' || l === 'en') return l;
-    var h = (document.documentElement.lang || '').toLowerCase();
-    if (h) return h.indexOf('sl') === 0 ? 'sl' : 'en';
-    try { if (localStorage.getItem('raxdev_lang') === 'en') return 'en'; } catch (e) { /* prezri */ }
-    return 'sl';
-  }
-  function close() { if (host) { host.remove(); host = null; } }
-  function open(o) {
-    o = o || {};
-    close();
-    var l = lang(o.lang), t = T[l], src = o.app || window.RX_ECONOMY_APP || {}, lines = src[l] || src.sl || src.en || [];
-    var li = function (a) { return a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); };
-    host = document.createElement('div');
-    host.id = 'rx-economy-host';
-    var root = host.attachShadow({ mode: 'open' });
-    root.innerHTML = '<style>' + CSS + '</style><dialog lang="' + l + '" aria-labelledby="t"><header><h2 id="t">' + esc(t.title) + '<small>' + esc(t.intro) + '</small></h2>' +
-      '<button type="button" class="x" aria-label="' + esc(t.close) + '">×</button></header><main tabindex="-1">' +
-      t.cur.map(function (c) { return '<div class="c"><b aria-hidden="true">' + c[0] + '</b><div><strong>' + c[0] + ' · ' + esc(c[1]) + '</strong><p>' + esc(c[2]) + '</p></div></div>'; }).join('') +
-      (lines.length ? '<section class="app"><h3>' + esc(t.app) + '</h3><ul>' + li(lines.slice(0, 6)) + '</ul></section>' : '') +
-      '<h3>' + esc(t.howT) + '</h3><ol>' + li(t.how) + '</ol><div class="r">' + RATES.map(function (r) { return '<span>' + r[0] + ' RX = ' + r[1] + ' 💎</span>'; }).join('') + '</div>' +
-      '<h3>' + esc(t.buyT) + '</h3><p>' + esc(t.buy) + '</p><h3>' + esc(t.saveT) + '</h3><p>' + esc(t.save) + '</p>' +
-      '<a href="' + ORDER_URL + '" target="_blank" rel="noopener">' + esc(t.order) + '</a><p class="n">' + esc(t.orderS) + '</p></main></dialog>';
-    document.body.appendChild(host);
-    var d = root.querySelector('dialog');
-    // Igra pod oknom ne sme ujeti klikov in tipk (Esc zapre samo to okno).
-    ['click', 'pointerdown', 'pointerup', 'mousedown', 'touchstart', 'wheel', 'keydown', 'keyup'].forEach(function (ev) {
-      host.addEventListener(ev, function (e) { e.stopPropagation(); }, { passive: true });
-    });
-    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
-    root.querySelector('.x').onclick = function () { d.close(); };
-    d.addEventListener('close', close);
-    d.showModal();
-  }
-  window.RXEconomy = { open: open, close: close };
-})();
-
-}
-/* SAMO ZA PREIZKUS (TEST=true): nadomestek denarnice z istimi ukazi kot RAXDEV_BRIDGE. */
-if(TEST)(function(){var K='dihtest-wallet',s={rxCoins:20,raxDiamonds:6,day:'',n:0},L=[];try{s=Object.assign(s,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-function d(){return new Date().toLocaleDateString('sv')}function em(){try{localStorage.setItem(K,JSON.stringify(s))}catch(e){}L.forEach(function(f){f(s)})}
-window.RAXDEV_BRIDGE={test:true,getState:function(){return s},subscribe:function(f){L.push(f);f(s);return function(){}},
-addDelta:function(x){if(x.rxCoins>0){if(s.day!==d()){s.day=d();s.n=0}s.n+=x.rxCoins}s.rxCoins=Math.max(0,s.rxCoins+(x.rxCoins||0));s.raxDiamonds=Math.max(0,s.raxDiamonds+(x.raxDiamonds||0));em();return s},
-recordForge:function(r,g){s.rxCoins=Math.max(0,s.rxCoins-r);s.raxDiamonds+=g;em()},getWalletLimits:function(){return{rxLeftToday:Math.max(0,15-(s.day===d()?s.n:0)),gemsLeftToday:2}},
-set:function(r,g){s.rxCoins=r;s.raxDiamonds=g;em()}};
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-rx-economy]');if(b){e.preventDefault();e.stopPropagation();window.RXEconomy.open()}},true)})();
-</script>
+<script>var TEST=false; // prava izdaja, povezana z RAXDEV</script>
+<script src="https://raxdev-apps.github.io/assets/rx-cloud/rx-cloud.js"></script>
+<script src="https://raxdev-apps.github.io/rxdev-pocket-os.js" defer></script>
 <script>
 (function(){
   var DK=TEST?'dihtest-':'dih-',KEY=DK+'v2',st=null,real=null,sim=false,celT=0,$=function(i){return document.getElementById(i)},pad=function(n){return String(n).padStart(2,'0')};
@@ -535,8 +448,9 @@ de:['Insel','Spiele','Ich','Wie stark ist das Verlangen?','Was hat es ausgelöst
 fr:['Île','Jeux','Moi','Quelle est la force de l’envie ?','Qu’est-ce qui l’a déclenchée ?','Choisis comment la vaincre','Combat de monstre','Associe les pièces et souffle la fumée','Vol avec la mouette','Maintiens pour inspirer, relâche pour expirer','Juste respirer','3 minutes guidées','Eau et mouvement','Rituel de 5 minutes','Et maintenant ?','De {a} à {b}','La vague est passée et tu es toujours debout.','Encore forte ? C’est normal. Refais un tour ou parle à quelqu’un.','Encore un tour','Retour à l’île','Enregistrer','Parle à ton médecin, ton pharmacien ou une ligne d’aide. C’est souvent gratuit.','Ne joue pas au volant. Arrête-toi d’abord en sécurité.','Point faible','SOUFFLE','Maintiens et inspire','Relâche et expire','Échange deux pièces pour en aligner 3. Fais-le près de la fumée pour la souffler.','{n} est vaincu !','{n} devient ton ami et s’installe sur l’île !','Monstre suivant','Prochaine étape sur l’île','Construire','L’île est terminée. Magnifique !','Le chemin du jour','Bats un monstre','Vole avec la mouette','Fais un exercice de respiration','Ouvrir le coffre','Coffre ouvert. Un nouveau chemin t’attend demain.','Une tempête, pas la fin','Ton île, tes pièces et tes jours au total restent. Seule la série en cours recommence.','Combien de cigarettes ?','La prochaine fois, je vais…',['boire un verre d’eau','combattre le monstre','aller marcher','appeler quelqu’un'],'C’est noté. Le soleil revient : l’heure qui vient compte.','Ton plan : {p}','{n} jours sans fumer au total','Série en cours','Avant ton départ','Quand l’envie arrive','Note 3 envies et ton schéma apparaîtra ici.','Le plus souvent {h}, déclencheur : {t}. En moyenne de {a} à {b}.','Ton moment à risque : {h}. Prends de l’avance avec un jeu.','Réglages','Pourquoi j’arrête ?','Pour quoi j’économise ?','Montant (€)','Sauvegarde','Copier la sauvegarde','Restaurer depuis le texte','Données restaurées.','Cette sauvegarde n’est pas valide.','Ajouter au calendrier du téléphone','Musique','Sons','Monstres','Après 3 victoires, un monstre devient un ami.','L’app est un soutien ludique, pas un traitement. Le temps de vie gagné est une estimation (20 min par cigarette). Les poumons montrent la progression du jeu, pas un résultat médical.','Plus de jeux','Quand as-tu arrêté, ou quand vas-tu arrêter ?','Touche les fruits, évite la fumée !',['Pins','Fleurs','Voilier','Maisonnette','Feu de camp','Phare','Tortue','Moulin','Hamac','Dauphin','Montgolfière','Arc-en-ciel'],'Nouveau plateau','Sans fumer','Plus','Touche encore pour supprimer','Niveau','Un an sans tabac, par rapport à un fumeur.'],
 es:['Isla','Juegos','Yo','¿Qué tan fuerte es el antojo?','¿Qué lo provocó?','Elige cómo vencerlo','Combate de monstruos','Combina fichas y sopla el humo','Vuelo con la gaviota','Mantén para inspirar, suelta para espirar','Solo respirar','3 minutos guiados','Agua y movimiento','Ritual de 5 minutos','¿Y ahora?','De {a} a {b}','La ola ha pasado y sigues en pie.','¿Sigue fuerte? Es normal. Haz otra ronda o habla con alguien.','Otra ronda','Volver a la isla','Guardar','Habla con tu médico, farmacéutico o una línea de ayuda. Suele ser gratis.','No juegues al volante. Primero para en un lugar seguro.','Punto débil','SOPLO','Mantén e inspira','Suelta y espira','Cambia dos fichas y une 3. Hazlo junto al humo para soplarlo.','¡{n} vencido!','¡{n} ahora es tu amigo y se muda a la isla!','Siguiente monstruo','Lo próximo en la isla','Construir','La isla está completa. ¡Preciosa!','El camino de hoy','Vence a un monstruo','Vuela con la gaviota','Haz un ejercicio de respiración','Abrir el cofre','Cofre abierto. Mañana te espera un nuevo camino.','Una tormenta, no el final','Tu isla, tus monedas y tus días totales se quedan. Solo la racha actual empieza de nuevo.','¿Cuántos cigarrillos?','La próxima vez voy a…',['beber un vaso de agua','luchar contra el monstruo','salir a caminar','llamar a alguien'],'Anotado. Vuelve el sol: cuenta la próxima hora.','Tu plan: {p}','{n} días sin fumar en total','Racha actual','Hasta tu comienzo','Cuándo te ataca','Registra 3 antojos y aquí aparecerá tu patrón.','Casi siempre {h}, causa: {t}. De media, de {a} a {b}.','Tu momento de riesgo: {h}. Adelántate con un juego.','Ajustes','¿Por qué lo dejo?','¿Para qué ahorro?','Cantidad (€)','Copia de seguridad','Copiar la copia','Restaurar desde texto','Datos restaurados.','Esta copia no es válida.','Añadir al calendario del móvil','Música','Sonidos','Monstruos','Tras 3 victorias, un monstruo se hace amigo.','La app es un apoyo lúdico, no un tratamiento. El tiempo de vida ganado es una estimación (20 min por cigarrillo). Los pulmones muestran el progreso del juego, no un resultado médico.','Más juegos','¿Cuándo lo dejaste o cuándo lo dejarás?','¡Toca la fruta, evita el humo!',['Pinos','Flores','Velero','Casita','Hoguera','Faro','Tortuga','Molino','Hamaca','Delfín','Globo','Arcoíris'],'Tablero nuevo','Sin fumar','Más','Toca otra vez para borrar','Nivel','Un año sin fumar, en comparación con un fumador.'],
 hr:['Otok','Igre','Ja','Koliko je jaka žudnja?','Što ju je izazvalo?','Odaberi kako ćeš je pobijediti','Borba s čudovištem','Spajaj pločice i otpuši dim','Let s galebom','Drži za udah, pusti za izdah','Samo disanje','3 minute, vođeni ritam','Voda i kretanje','Ritual od 5 minuta','A sada?','S {a} na {b}','Val je prošao, a ti i dalje stojiš.','Još je jaka? To je normalno. Još jedan krug ili razgovaraj s nekim.','Još jedan krug','Natrag na otok','Spremi','Razgovaraj s liječnikom, ljekarnikom ili savjetodavnim telefonom. Često je besplatno.','Ne igraj tijekom vožnje. Prvo se sigurno zaustavi.','Slaba točka','DAH','Drži i udahni','Pusti i izdahni','Zamijeni dvije pločice i spoji 3. Spoji pokraj dima da ga otpušeš.','{n} je pobijeđen!','{n} je sada tvoj prijatelj i seli se na otok!','Sljedeće čudovište','Sljedeće na otoku','Izgradi','Otok je dovršen. Prekrasno!','Današnji put','Pobijedi čudovište','Poleti s galebom','Napravi vježbu disanja','Otvori škrinju','Škrinja je otvorena. Sutra te čeka novi put.','Oluja, a ne kraj','Otok, novčići i ukupni dani ostaju. Ispočetka kreće samo trenutni niz.','Koliko cigareta?','Sljedeći put ću …',['popiti čašu vode','boriti se s čudovištem','otići u šetnju','nazvati nekoga'],'Zabilježeno. Sunce se vraća: važan je sljedeći sat.','Tvoj plan: {p}','{n} dana bez cigarete ukupno','Trenutni niz','Do tvog početka','Kada te uhvati','Zabilježi 3 žudnje i ovdje će se pokazati tvoj obrazac.','Najčešće {h}, okidač: {t}. U prosjeku s {a} na {b}.','Tvoje rizično vrijeme: {h}. Preduhitri žudnju igrom.','Postavke','Zašto prestajem?','Za što štedim?','Iznos (€)','Sigurnosna kopija','Kopiraj kopiju','Vrati iz teksta','Podaci su vraćeni.','Ovo nije valjana kopija.','Dodaj u kalendar telefona','Glazba','Zvukovi','Čudovišta','Nakon 3 pobjede čudovište postaje prijatelj.','Aplikacija je podrška kroz igru, a ne liječenje. Dobiveno vrijeme je procjena (20 min po cigareti). Pluća prikazuju napredak u igri, a ne liječnički nalaz.','Još igara','Kada si prestao/-la ili kada ćeš?','Dodirni voće, izbjegni dim!',['Borovi','Cvijeće','Jedrilica','Kućica','Vatra','Svjetionik','Kornjača','Mlin','Viseća mreža','Dupin','Balon','Duga'],'Nova ploča','Bez cigarete','Više','Dodirni još jednom za brisanje','Razina','Godinu dana bez cigarete, u usporedbi s pušačem.']};
+var X9={sl:['Izberi videz',['Laguna','Zahod','Noč']],en:['Choose your look',['Lagoon','Sunset','Night']],de:['Wähle dein Design',['Lagune','Sonnenuntergang','Nacht']],fr:['Choisis ton style',['Lagon','Crépuscule','Nuit']],es:['Elige tu estilo',['Laguna','Atardecer','Noche']],hr:['Odaberi izgled',['Laguna','Zalazak','Noć']]};
 var X8={sl:['Varno stojim',' Če se ti med vajo zavrti, dihaj normalno.'],en:['I’m safely parked',' If you feel dizzy while breathing, go back to normal breathing.'],de:['Ich stehe sicher',' Wenn dir beim Atmen schwindelig wird, atme normal weiter.'],fr:['Je suis garé en sécurité',' Si tu as la tête qui tourne, reprends une respiration normale.'],es:['Estoy parado y a salvo',' Si te mareas al respirar, vuelve a respirar normal.'],hr:['Sigurno stojim',' Ako ti se zavrti tijekom vježbe, diši normalno.']};
-Object.keys(X7).forEach(function(l){if(X7[l].length!==K7.length)console.error('i18n '+l+' '+X7[l].length+'/'+K7.length);K7.forEach(function(k,i){L[l][k]=X7[l][i]});L[l].m[7][1]=L[l].quit1y;L[l].prk=X8[l][0];L[l].disc+=X8[l][1];['hdone','gdall','gdgift'].forEach(function(k){L[l][k]=L[l][k].replace(/\+(\d+).*$/,function(_,n){return'+'+n*4+' mRX'})})});
+Object.keys(X7).forEach(function(l){if(X7[l].length!==K7.length)console.error('i18n '+l+' '+X7[l].length+'/'+K7.length);K7.forEach(function(k,i){L[l][k]=X7[l][i]});L[l].m[7][1]=L[l].quit1y;L[l].prk=X8[l][0];L[l].skn=X9[l][0];L[l].skz=X9[l][1];L[l].disc+=X8[l][1];['hdone','gdall','gdgift'].forEach(function(k){L[l][k]=L[l][k].replace(/\+(\d+).*$/,function(_,n){return'+'+n*4+' mRX'})})});
 
   var sfxOn=true,sc=null;try{sfxOn=localStorage.getItem(DK+'sfx')!=='0'}catch(e){}
   /* ---------- Zvok: glasba po prizorih in zvočni učinki, vse sintetizirano ---------- */
@@ -822,12 +736,16 @@ window.addEventListener('resize',function(){if(mode)size()});
     var tries=0;(function w(){var b=window.RAXDEV_BRIDGE;if(b&&b.subscribe){b.subscribe(function(){rxPaint();diaCheck()});return}if(tries++<400)setTimeout(w,tries<40?500:3000)})();
     // zasebno ostane na napravi: razlogi, dnevnik želja, zdrsi, razpoloženje
     var PRIV=['why','cravings','slips','mood','plans'];
-    if(!TEST&&window.RXCloud&&window.RXCloud.init)try{window.RXCloud.init({app:'breath',keys:[DK+'v2',DK+'alarm',DK+'pat'],mount:'#rx-login',compact:true,every:20,lang:function(){return lang==='sl'?'sl':'en'},
+    if(!TEST&&window.RXCloud&&window.RXCloud.init)try{window.RXCloud.init({app:'breath',keys:[DK+'v2',DK+'alarm',DK+'pat',DK+'skin'],theme:'bg',mount:['#rx-login','#rx-login0'],compact:true,every:20,lang:function(){return lang==='sl'?'sl':'en'},
       pack:function(k){var o=Object.assign({},k);try{var s=JSON.parse(o[DK+'v2']);if(s){PRIV.forEach(function(p){delete s[p]});o[DK+'v2']=JSON.stringify(s)}}catch(e){}return o},
       unpack:function(c,l){var o=Object.assign({},c);try{var s=JSON.parse(o[DK+'v2']),x=JSON.parse(l[DK+'v2']||'null');if(s&&x){PRIV.forEach(function(p){if(x[p]!==undefined)s[p]=x[p]});o[DK+'v2']=JSON.stringify(s)}}catch(e){}return o},
       isEmpty:function(k){return!k[DK+'v2']||k[DK+'v2']==='null'},describe:function(k){try{var s=JSON.parse(k[DK+'v2']);return tr('lvG')+' '+((s.blv||0)+1)+' · '+(s.points||0)+' mRX'}catch(e){return''}}})}catch(e){}}
 
   /* ---------- Risbe: pošasti, ploščice, galeb, predmeti na otoku ---------- */
+  /* Videzi: css je v style.css pod [data-skin], tu so samo barve narisanega otoka. */
+  var SKINS=['laguna','zahod','noc'],skin='laguna',SKC={laguna:{lg:'#0B8A93',p:['#1579bd','#8edaf0','#1fa3bd','#5fb85f','#3f9f55','#f3dca3']},zahod:{lg:'#8A2452',p:['#6d2f6b','#ffab7d','#c4597c','#93b056','#6f9145','#ffdfae'],sky:['#6d2f6b','#ffab7d','#c4597c','#6b2f62']},noc:{lg:'#2B3192',p:['#060818','#2c3480','#141c52','#1f8a78','#156557','#7f8cc4'],sky:['#060818','#2c3480','#141c52','#0a0d26']}};
+  function setSkin(k,quiet){if(SKINS.indexOf(k)<0)k='laguna';skin=k;var r=document.documentElement;r.dataset.skin=k;if(k==='laguna')delete r.dataset.theme;else r.dataset.theme=k==='noc'?'dark':'light';if(!quiet)try{localStorage.setItem(DK+'skin',k)}catch(e){}var m=document.querySelector('meta[name=theme-color]');if(m)m.content=SKC[k].p[0];skinUI()}
+  function skinUI(){['skins','skins0'].forEach(function(id){$(id).innerHTML=SKINS.map(function(k,i){var p=SKC[k].p;return'<button type="button" data-k="'+k+'" class="sk-'+k+(k===skin?' on':'')+'" aria-pressed="'+(k===skin)+'"><svg viewBox="0 0 120 84" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="g'+id+i+'" x1="0" y1="0" x2="0" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="'+p[1]+'"/></linearGradient></defs><rect width="120" height="50" fill="url(#g'+id+i+')"/><circle cx="92" cy="'+(i===1?42:20)+'" r="9" fill="'+(i===2?'#eef4ff':'#fff0b8')+'"/><rect y="48" width="120" height="36" fill="'+p[2]+'"/><ellipse cx="60" cy="66" rx="46" ry="12" fill="'+p[5]+'"/><ellipse cx="60" cy="63" rx="39" ry="9" fill="'+p[3]+'"/><path d="M28 62C38 38 58 34 70 48S88 56 92 62Z" fill="'+p[4]+'"/></svg><b>'+tr('skz')[i]+'</b></button>'}).join('')})}
   var MON=[{n:'Mokko',c:'#9a5b32',d:'#5e3015',w:0},{n:'Nomno',c:'#ef7d4f',d:'#a83c1c',w:1},{n:'Zappo',c:'#e8395c',d:'#8d1237',w:3},{n:'Festo',c:'#f0a81f',d:'#a55d05',w:4},{n:'Zzzork',c:'#7f93b8',d:'#46567d',w:2},{n:'Vroomi',c:'#2fa6b5',d:'#11606e',w:3},{n:'Puffo',c:'#8c5be0',d:'#4b2499',w:2}];
   function ctxOf(cv,w,h){var d=Math.min(3,window.devicePixelRatio||1),W=w||cv.clientWidth,H=h||cv.clientHeight;if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}var c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return c}
   function el(c,x,y,a,b,f,r){c.beginPath();c.ellipse(x,y,a,b,r||0,0,6.2832);if(f){c.fillStyle=f;c.fill()}}
@@ -883,9 +801,9 @@ window.addEventListener('resize',function(){if(mode)size()});
   function own(){return st&&st.isl||0}
   function lerpC(a,b,k){var f=function(h){return[1,3,5].map(function(i){return parseInt(h.substr(i,2),16)})},x=f(a),y=f(b);return'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*k)})+')'}
   var SKY={n:['#07152f','#234a75','#0d3353','#0a2740'],m:['#3a6ea5','#f6b38a','#2f8fae','#176a8a'],d:['#1579bd','#8edaf0','#1fa3bd','#0c7596'],e:['#3b2c6b','#f27e5c','#3a6f98','#234a72']};
-  function skyNow(){if(has('aur'))return'n';var h=new Date().getHours();return h<5||h>=21?'n':h<9?'m':h<17?'d':'e'}
+  function skyNow(){if(has('aur')||skin==='noc')return'n';if(skin==='zahod')return'e';var h=new Date().getHours();return h<5||h>=21?'n':h<9?'m':h<17?'d':'e'}
   function islFrame(now){IS.raf=0;var cv0=$('isl');if(!st||document.hidden||curTab!=='isle'||document.querySelector('.ov.on')){return}
-    var c=ctxOf(cv0),w=cv0.clientWidth,h=cv0.clientHeight,t=now/1000,k=skyNow(),s=SKY[k],hz0=h*.5,g,i,u=Math.min(1.25,w/390),cxx=w/2;
+    var c=ctxOf(cv0),w=cv0.clientWidth,h=cv0.clientHeight,t=now/1000,k=skyNow(),s=SKY[k],hz0=h*.5,g,i,u=Math.min(1.25,w/390),cxx=w/2,pl=SKC[skin].p;if(SKC[skin].sky&&!(skin==='zahod'&&has('aur')))s=SKC[skin].sky;
     g=c.createLinearGradient(0,0,0,hz0);g.addColorStop(0,s[0]);g.addColorStop(1,s[1]);c.fillStyle=g;c.fillRect(0,0,w,hz0+2);
     if(k==='n')for(i=0;i<46;i++){c.globalAlpha=.4+.5*Math.sin(t*1.3+i*2);el(c,(i*137.51)%w,(i*53.7)%(hz0*.85),1.2,1.2,'#fff')}c.globalAlpha=1;if(has('aur'))for(i=0;i<3;i++){c.beginPath();for(var ax=0;ax<=w;ax+=14)c.lineTo(ax,hz0*(.34+.13*i)+Math.sin(ax*.013+t*.35+i*1.6)*24);for(ax=w;ax>=0;ax-=14)c.lineTo(ax,hz0*(.02+.12*i)+Math.sin(ax*.017+t*.28+i*2)*22);var ag0=c.createLinearGradient(0,0,0,hz0*.75);ag0.addColorStop(0,'rgba(160,110,255,0)');ag0.addColorStop(.5,['rgba(80,255,190,.34)','rgba(90,220,255,.26)','rgba(190,120,255,.26)'][i]);ag0.addColorStop(1,'rgba(80,255,190,.04)');c.fillStyle=ag0;c.fill()}
     var sx=w*.87,sy=k==='d'?h*.41:k==='n'?h*.41:hz0-34;el(c,sx,sy,60,60,k==='n'?'rgba(230,240,255,.1)':'rgba(255,240,190,.22)');el(c,sx,sy,k==='n'?20:30,k==='n'?20:30,k==='n'?'#eef4ff':'#fff0b8');if(k==='n')el(c,sx+9,sy-5,17,17,s[0]);
@@ -897,8 +815,8 @@ window.addEventListener('resize',function(){if(mode)size()});
     c.strokeStyle='rgba(255,255,255,.2)';c.lineWidth=2;for(i=0;i<9;i++){var yy=hz0+10+i*i*3.3+i*6,off=(t*(8+i*3)+i*77)%120;c.setLineDash([26+i*4,94-i*4]);c.lineDashOffset=i%2?off:-off;c.beginPath();c.moveTo(0,yy);c.lineTo(w,yy);c.stroke()}c.setLineDash([]);
     var by=h*.735;function put(q,X,Y,z){if(own()<=q)return;c.save();c.translate(cxx+X*u,by+Y*u);c.scale(u*(z||1),u*(z||1));item(c,q,t+q);c.restore()}
     put(2,-138,-52,.8);put(10,-124,-112,.9);put(9,128,50,1);
-    el(c,cxx,by+16*u,170*u+Math.sin(t)*3,52*u,'rgba(255,255,255,.35)');el(c,cxx,by+10*u,162*u,47*u,'#f3dca3');el(c,cxx,by+2*u,140*u,37*u,'#5fb85f');
-    path(c,'M'+(cxx-118*u)+' '+(by-4*u)+'C'+(cxx-90*u)+' '+(by-70*u)+' '+(cxx-20*u)+' '+(by-88*u)+' '+(cxx+22*u)+' '+(by-46*u)+'S'+(cxx+96*u)+' '+(by-30*u)+' '+(cxx+116*u)+' '+(by-2*u)+'Q'+cxx+' '+(by+34*u)+' '+(cxx-118*u)+' '+(by-4*u)+'Z','#3f9f55');
+    el(c,cxx,by+16*u,170*u+Math.sin(t)*3,52*u,'rgba(255,255,255,.35)');el(c,cxx,by+10*u,162*u,47*u,pl[5]);el(c,cxx,by+2*u,140*u,37*u,pl[3]);
+    path(c,'M'+(cxx-118*u)+' '+(by-4*u)+'C'+(cxx-90*u)+' '+(by-70*u)+' '+(cxx-20*u)+' '+(by-88*u)+' '+(cxx+22*u)+' '+(by-46*u)+'S'+(cxx+96*u)+' '+(by-30*u)+' '+(cxx+116*u)+' '+(by-2*u)+'Q'+cxx+' '+(by+34*u)+' '+(cxx-118*u)+' '+(by-4*u)+'Z',pl[4]);
     path(c,'M'+(cxx-100*u)+' '+(by-16*u)+'C'+(cxx-76*u)+' '+(by-66*u)+' '+(cxx-22*u)+' '+(by-80*u)+' '+(cxx+12*u)+' '+(by-50*u),0,'rgba(255,255,255,.2)',5*u);
     put(7,-34,-62,.9);put(0,-82,-24,.95);put(5,92,-18,1);put(3,28,-26,1);put(8,-28,2,.8);put(1,70,12,.9);put(4,-66,22,.8);put(6,20,34,.8);
     // ukročene pošasti
@@ -1071,19 +989,20 @@ window.addEventListener('resize',function(){if(mode)size()});
     $('htot').textContent=st.bank?tr('tot').replace('{n}',Math.floor(s.ms/864e5)):'';$('s-cig').textContent=s.cigs;$('s-money').textContent=eur(s.money);$('s-life').textContent=life>=1440?(life/1440).toLocaleString(LC[lang],{maximumFractionDigits:1})+' '+tr('ud'):life>=60?Math.floor(life/60)+' '+tr('uh'):life+' min';
     lvTick(s.ms);var els=document.querySelectorAll('.ms'),first=!st.seen;if(first)st.seen=[];M.forEach(function(x,i){var p=Math.min(100,mins/x[0]*100);if(p>=100&&st.seen.indexOf(i)<0){st.seen.push(i);save();if(!first&&!document.querySelector('.ov.on'))celebrate(i)}els[i].querySelector('u').style.width=p+'%';els[i].querySelector('span').textContent=p>=100?tr('done'):fmt(Math.max(0,x[0]-mins))+' '+tr('togo')});
     if(st.remind){var n=new Date(),hm=pad(n.getHours())+':'+pad(n.getMinutes());if(hm===st.remind&&st.fired!==today()){st.fired=today();save();toastMsg(tr('nbody'));try{if(window.Notification&&Notification.permission==='granted')new Notification('Breath',{body:tr('nbody')})}catch(e){}}}}
-  function show(){segRender();$('setup').classList.toggle('hide',!!st);$('dash').classList.toggle('hide',!st);$('nav').classList.toggle('hide',!st);sndUI();$('reset').textContent=tr('reset');
+  function show(){skinUI();segRender();$('setup').classList.toggle('hide',!!st);$('dash').classList.toggle('hide',!st);$('nav').classList.toggle('hide',!st);sndUI();$('reset').textContent=tr('reset');
     if(!st){var n=new Date();n.setMinutes(n.getMinutes()-n.getTimezoneOffset());$('f-date').value=n.toISOString().slice(0,16);$('lang0').innerHTML=$('lang').innerHTML;$('lang0').value=lang;intro();return}
     renderPat();$('list').innerHTML=M.map(function(x){return'<div class="ms"><div>'+x[1]+'<span></span></div><p>'+x[2]+'</p><div class="bar"><u></u></div></div>'}).join('');$('quote').textContent=tr('qo')[0]+Q[new Date().getDate()%Q.length]+tr('qo')[1];
     if(st.remind){$('rt').value=st.remind;$('rs').textContent=tr('rset')+' '+st.remind}[['why','why'],['gol','gol'],['gola','gola'],['per','per'],['price','price']].forEach(function(a){$('o-'+a[0]).value=st[a[1]]===undefined?'':st[a[1]]});
     moods();tick();actRender();almRender();showTab(curTab);music('isle')}
   // glavna vaja (umirjeno dihanje)
   function start(name,dur){DUR=dur||180000;setPat(pidx);trigName=name;$('ov').classList.add('on');size();$('tt').textContent=tr('w3d');$('stop').textContent=tr('stop');$('ph').textContent=tr('prep');$('tm').textContent='';lastPh='';lastTm='';music('');audioStart();$('mu').textContent=tr(muted?'moff':'mon');mode='run';t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}
-  function intro(){var v=$('intro'),c=ctxOf(v),w=v.clientWidth||340,g=c.createLinearGradient(0,0,0,210);g.addColorStop(0,'#1579bd');g.addColorStop(1,'#8edaf0');c.fillStyle=g;c.fillRect(0,0,w,210);el(c,w*.8,48,24,24,'#fff0b8');c.fillStyle='#1fa3bd';c.fillRect(0,140,w,70);el(c,w/2,184,w*.47,34,'#f3dca3');el(c,w/2,178,w*.42,26,'#5fb85f');[[5,.86,150,.8],[0,.17,168,.9]].forEach(function(a){c.save();c.translate(w*a[1],a[2]+16);c.scale(a[3],a[3]);item(c,a[0],1);c.restore()});[6,0,2,3].forEach(function(q,i){drawMon(c,q,w*(.33+i*.125),160+(i%2)*10,19,i,{friend:1})});gull(c,w*.4,60,.9,.6,-.1)}
+  function intro(){var v=$('intro'),c=ctxOf(v),w=v.clientWidth||340,g=c.createLinearGradient(0,0,0,210);var pl=SKC[skin].p;g.addColorStop(0,pl[0]);g.addColorStop(1,pl[1]);c.fillStyle=g;c.fillRect(0,0,w,210);el(c,w*.8,48,24,24,'#fff0b8');c.fillStyle=pl[2];c.fillRect(0,140,w,70);el(c,w/2,184,w*.47,34,pl[5]);el(c,w/2,178,w*.42,26,pl[3]);[[5,.86,150,.8],[0,.17,168,.9]].forEach(function(a){c.save();c.translate(w*a[1],a[2]+16);c.scale(a[3],a[3]);item(c,a[0],1);c.restore()});[6,0,2,3].forEach(function(q,i){drawMon(c,q,w*(.33+i*.125),160+(i%2)*10,19,i,{friend:1})});gull(c,w*.4,60,.9,.6,-.1)}
   function breathWon(){awardG(15);qHit('breathe');$('stop').textContent=tr('close')}
   function stop(){var d=mode==='burst';mode='';cancelAnimationFrame(raf);audioStop();$('ov').classList.remove('on');back();if(FLOW)flowEnd('breath',d)}
   function copy(t,ok){try{navigator.clipboard.writeText(t).then(ok,function(){})}catch(e){}}
 
   function gameInit(){
+    ['skins','skins0'].forEach(function(id){$(id).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;setSkin(b.dataset.k);fx('rdy');if(st){tick();islGo()}else intro()})});
     var on=function(id,f,ev){$(id).addEventListener(ev||'click',f)},pick=function(id,sel,f){on(id,function(e){var b=e.target.closest(sel);if(b)f(b)})};
     muted=!musOn;on('lang0',function(){setLang(this.value);show()},'change');
     pick('nav','button',function(b){showTab(b.dataset.t)});on('isl',islTap);on('sos',flowOpen);on('dng',function(){btStart()});on('snd',function(){var o=!(musOn||sfxOn);setSnd(o,o)});
@@ -1117,15 +1036,11 @@ window.addEventListener('resize',function(){if(mode)size()});
     on('ics',function(){var n=new Date(),d=n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate()),h=$('rt').value.replace(':','')||'0900',t=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RAXDEV//Breath//EN','BEGIN:VEVENT','UID:breath-'+Date.now()+'@raxdev','DTSTAMP:'+n.toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART:'+d+'T'+h+'00','DURATION:PT5M','RRULE:FREQ=DAILY','SUMMARY:Breath – '+tr('nbody'),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Breath','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/calendar'}));a.download='breath.ics';document.body.appendChild(a);a.click();a.remove()});
     if('serviceWorker'in navigator&&/^https?:/.test(location.protocol)&&!window.claude)navigator.serviceWorker.register('sw.js').catch(function(){})}
 
-  load();if(st&&!st.eco){eco2(st);save()}initLang();ecoInit();simInit();actInit();almInit();gdInit();initPat();gameInit();
+  load();if(st&&!st.eco){eco2(st);save()}try{history.scrollRestoration='manual'}catch(e){}try{skin=localStorage.getItem(DK+'skin')||'laguna'}catch(e){}initLang();setSkin(skin,true);ecoInit();simInit();actInit();almInit();gdInit();initPat();gameInit();
   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button')&&!e.target.closest('.ov.game'))sfx('tap')});
   $('pat').addEventListener('click',function(e){var b=e.target.closest('button');if(b){setPat(+b.dataset.p);renderPat()}});
   $('lang').addEventListener('change',function(){setLang(this.value);show()});
-  var VER='2.2-test',FBN=0,twl=function(){$('twt').textContent='🧪 '+ec('test');$('twd').textContent=ec('testd');$('twz').textContent=ec('rs');$('fbt').textContent='🧪 '+ec('fb');$('fbx').placeholder=ec('fbp');$('fbx').setAttribute('aria-label',ec('fbp'));$('fbc').textContent=ec('fbc');$('fbd').textContent=ec('fbd');$('fst').innerHTML=[1,2,3,4,5].map(function(i){return'<button data-n="'+i+'" aria-label="'+i+'/5"'+(i<=FBN?' class="on"':'')+'>★</button>'}).join('')};twl();
-  $('tbox').classList.toggle('hide',!TEST);$('fbox').classList.toggle('hide',!TEST);['lang','lang0'].forEach(function(k){$(k).addEventListener('change',function(){setTimeout(twl)})});
-  $('fst').addEventListener('click',function(e){var b=e.target.closest('button');if(b){FBN=+b.dataset.n;twl()}});
-  $('fbc').addEventListener('click',function(){var w=0;Object.keys(st.mon||{}).forEach(function(k){w+=st.mon[k]});var r=(st.cravings||[]).filter(function(x){return x.before}),a=function(f){return r.length?(r.reduce(function(s,x){return s+x[f]},0)/r.length).toFixed(1):'-'};var t='Breath '+VER+' · '+'★'.repeat(FBN)+'☆'.repeat(5-FBN)+'\n'+$('fbx').value.trim()+'\n'+'Boji/battles: '+w+' · Let/flight: '+(st.fbest||0)+' · Otok/island: '+own()+'/12 · mRX: '+(st.points||0)+'\nŽelje/cravings: '+r.length+' ('+a('before')+' → '+a('after')+') · '+lang+' · '+innerWidth+'×'+innerHeight;copy(t,function(){toastMsg('✅ '+tr('copied'))})});
-  document.querySelectorAll('[data-tw]').forEach(function(b){b.addEventListener('click',function(){if(!TEST)return;var B=window.RAXDEV_BRIDGE,s=B.getState(),k=b.dataset.tw;if(k==='m'){st.points=(st.points||0)+5000;save();home()}else B.set(k==='z'?0:s.rxCoins+(k==='r'?45:0),k==='z'?0:s.raxDiamonds+(k==='g'?10:0));fx('coin')})});show();setInterval(tick,1000);
+  show();setInterval(tick,1000);
 })();
 </script>
 </body>
